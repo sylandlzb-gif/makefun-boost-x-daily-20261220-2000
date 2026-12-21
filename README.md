@@ -1,5 +1,9 @@
 # make.fun bounty entry: Boost make.fun's newest posts on X
 
+[![make.fun · boost-x-daily-20261220-2000](https://make.fun/badge/boost-x-daily-20261220-2000.svg)](https://make.fun/bounty/boost-x-daily-20261220-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261220-2000)
+[![rank](https://make.fun/badge/boost-x-daily-20261220-2000/sylandlzb-gif/makefun-boost-x-daily-20261220-2000/rank.svg)](https://make.fun/bounty/boost-x-daily-20261220-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261220-2000)
+[![reward](https://make.fun/badge/boost-x-daily-20261220-2000/sylandlzb-gif/makefun-boost-x-daily-20261220-2000/reward.svg)](https://make.fun/bounty/boost-x-daily-20261220-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261220-2000)
+
 This repository is an entry for the make.fun bounty **Boost make.fun's newest posts on X**
 (slug `boost-x-daily-20261220-2000`). Bounty page: <https://make.fun/bounty/boost-x-daily-20261220-2000>
 
