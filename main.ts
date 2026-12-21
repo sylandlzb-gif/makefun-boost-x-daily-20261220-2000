@@ -1,30 +1,24 @@
-// make.fun bounty entry: boost-x-daily-20261220-2000
-// Copies the repository's POSTS.json into the output directory byte for byte,
-// prints nothing on success and exits 0. Runs on Node 22.18+ with stdlib only.
+// Entry program for the make.fun bounty boost-x-daily-20261220-2000.
+// Copies POSTS.json from the repository root into the output directory,
+// byte for byte, creating the output directory when it is missing.
+// Node 22.18 or later, standard library only, no network.
+
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-const botDir = resolve(process.env.MAKEFUN_BOT_DIR ?? '.');
+// Repository root: MAKEFUN_BOT_DIR when set, otherwise the current directory.
+const repoRoot = resolve(process.env.MAKEFUN_BOT_DIR ?? '.');
+// Output directory: MAKEFUN_OUTPUT_DIR when set, otherwise "out".
 const outDir = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? 'out');
-const sourceFile = join(botDir, 'POSTS.json');
-const targetFile = join(outDir, 'POSTS.json');
-
-function fail(step: string, error: unknown): never {
-  const reason = error instanceof Error ? error.message : String(error);
-  process.stderr.write(`main.ts: ${step}: ${reason}\n`);
-  process.exit(1);
-}
-
-let postsBytes: Buffer;
-try {
-  postsBytes = readFileSync(sourceFile);
-} catch (error) {
-  fail(`cannot read ${sourceFile}`, error);
-}
+const sourcePath = join(repoRoot, 'POSTS.json');
+const targetPath = join(outDir, 'POSTS.json');
 
 try {
+  const posts = readFileSync(sourcePath);
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(targetFile, postsBytes);
+  writeFileSync(targetPath, posts);
 } catch (error) {
-  fail(`cannot write ${targetFile}`, error);
+  const reason = error instanceof Error ? error.message : String(error);
+  console.error(`main.ts: ${reason}`);
+  process.exit(1);
 }
